@@ -1,0 +1,315 @@
+/* 
+  Reset global du box-model 
+  Cela permet de s'assurer que padding et border sont inclus dans les dimensions des éléments
+*/
+*
+{
+box-sizing: border-box;
+}
+
+/* 
+  Styles de base pour le body 
+  - Taille de police de base à 16px
+  - Couleur de texte noir avec transparence (87%)
+  - Police Montserrat avec fallback sur sans-serif
+  - Hauteur de ligne de 1.8 pour un meilleur espacement
+  - Marges à 0 pour coller le contenu aux bords
+*/
+body, html
+{
+font-size: 16px; /*taille de la police*/
+color: rgba(0, 0, 0, .87);
+font-family: 'montserrat',sans-serif; /*type de la police*/
+line-height: 1.8; /*espacement entre les lignes*/
+margin: 0; /*por que nos chose reste coller à notre page*/
+font-weight: 500;
+
+}
+/* 
+  Styles pour l'en-tête fixe en haut de page 
+  - Position fixed pour rester visible au scroll
+  - Prend toute la largeur (100%)
+  - Fond blanc
+  - Padding intérieur de 30px
+*/
+.header
+{
+position: fixed ;
+top: 0;
+left: 0;
+right: 0;
+width: 100%;    /*largeur 100%*/
+background-color: white;
+padding: 30px;
+z-index: 3;
+box-shadow: 0 1px 5px rgba(0, 0, 0.3);
+
+}
+/* 
+  Styles pour la navigation dans l'en-tête 
+  - Flottée à gauche pour l'aligner à gauche
+*/
+.header nav
+{
+float: left;  /*pour que les nav soient à gauche*/
+
+}
+/* 
+  Styles des liens de navigation 
+  - Couleur grise (#9F9F9F)
+  - Pas de soulignement (text-decoration)
+  - Poids de police medium (500)
+  - Padding horizontal de 53px entre les liens
+*/
+.header nav a
+{
+color: #9F9F9F;
+text-decoration: none;
+font-weight: 500;
+padding: 0 53px;
+}
+/* 
+  États hover et actif des liens de navigation 
+  - Changement de couleur en noir
+*/
+
+.header nav a:hover, .header nav a.active
+{
+    color: black;
+}
+
+/* 
+  Conteneur des icônes de réseaux sociaux 
+  - Flotté à droite pour l'aligner à droite
+*/
+.réseau-social 
+{
+float: right;  /*pour que les logos soit à droite*/
+}
+/* 
+  Styles des liens des réseaux sociaux 
+  - Padding horizontal de 12px entre les icônes
+  - Opacité à 50% par défaut
+*/
+.réseau-social a
+{
+padding: 0 12px;
+opacity: .5;
+}
+/* 
+  État hover des liens réseaux sociaux 
+  - Opacité à 100% au survol
+*/
+.réseau-social a:hover
+{
+opacity: 1;
+
+}
+/* 
+  Conteneur d'image principale 
+  - Hauteur fixe de 427px
+  - Image de fond qui couvre tout l'espace sans répétition
+*/
+.image
+{
+height: 427px;
+background: no-repeat center center /cover url(image\ \(5\).jpg);
+
+}
+
+
+/* 
+  Contenu principal 
+  - Flotté à gauche
+  - Fond blanc
+  - Largeur calculée (100% - 375px) pour laisser place à la sidebar
+  - Ombre portée
+  - z-index élevé pour passer au-dessus de la sidebar
+*/
+.main
+{
+float: left;
+background: white;
+width:calc(100% - 375px);
+box-shadow: 0 4px 30px rgba(0, 0, 0,);
+position: relative;
+z-index: 2;
+
+
+}
+/* 
+  Sidebar (barre latérale) 
+  - Position relative pour le contexte de positionnement
+  - Flottée à droite
+  - Hauteur fixe de 200px (peut-être à ajuster)
+  - Fond gris très clair (#FBFBFB)
+  - Largeur de 375px (mais il y a une faute de frappe: "375ox")
+  - Padding intérieur de 40px
+  - z-index plus bas que le main
+*/
+.côté
+{
+position: relative;
+float: right;
+height: 200px;
+background: #FBFBFB;
+width: 375ox;
+padding: 40px;
+z-index: 1;
+
+
+}
+/* 
+  Titres de niveau 4 
+  - Taille de police 30px
+  - Couleur noire
+  - Marges verticales de 13px
+*/
+
+.titre4
+{
+    font-size: 30px;
+    color: black;
+    margin: 13px 0;
+
+}
+/* 
+  Premier titre de niveau 4 
+  - Suppression de la marge supérieure pour le premier élément
+*/
+.titre4:first-child
+{
+    margin-top: 0;
+
+}
+/* 
+  Liens dans la sidebar 
+  - Couleur grise (#9F9F9F)
+  - Pas de soulignement
+*/
+
+.côté a
+{
+ color: #9F9F9F;
+ text-decoration: none;
+
+}
+/* 
+  Listes dans la sidebar 
+  - Reset des marges et padding
+  - Taille de police réduite (13px)
+  - Pas de puces (list-style)
+  - Hauteur de ligne augmentée (1.9)
+*/
+.côté ul
+{
+ margin: 0;
+ padding: 0;
+ font-size: 13px;
+ list-style: none;
+ line-height: 1.9;
+
+}
+/* 
+  Éléments de liste 
+  - Padding vertical de 4px
+*/
+.côté li 
+{
+    padding: 4px 0;
+}
+/* 
+  Premier élément de liste 
+  - Pas de padding supérieur
+*/
+.côté li:first-child
+{
+padding-top:0;
+
+}
+/* 
+  Dernier élément de liste 
+  - Pas de padding inférieur
+*/
+.côté li:last-child
+{
+padding-bottom:0;
+
+}
+/* 
+  État hover des liens dans la sidebar 
+  - Apparition d'un soulignement
+*/
+.côté a:hover
+{
+ text-decoration: underline;
+
+}
+/* 
+  Séparateurs dans la sidebar 
+  - Couleur du trait (#C4C4C4)
+  - Grandes marges verticales (50px)
+*/
+.côté hr
+{
+    border-color: #C4C4C4;
+    margin: 50px 0;
+}
+
+.article
+
+{
+    overflow: hidden; /*pour gérer le dépassement d contenu d'un élément dans son block*/
+    margin: 50px 0;
+    max-width: 900px;
+}
+.article-img
+{
+float: left;
+width: 308px;
+margin: 25px;
+
+}
+
+.article-img img
+{
+width: 100%;
+height: auto;
+
+}
+
+.article-date
+{
+font-weight: 300px;
+color: rgba(0, 0, 0, .6);
+padding: 20px;
+
+}
+.article-title
+{
+font-size:  2.25rem; 
+line-height: 1.1;
+font-family:"cardo", serif;
+margin: 0 0 15px 0;
+
+
+}
+
+.h2
+{
+color: black;
+text-decoration: none;
+
+
+}
+
+.h2:hover
+{
+text-decoration: underline;
+
+}
+
+.footer
+{
+  clear: both;
+}
